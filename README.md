@@ -12,6 +12,10 @@
 
 ![screenshot](docs/screenshot.png)
 
+> **直接下载**：[Releases · v1.0.0](https://github.com/lryxFantasy/fanhud/releases/tag/v1.0.0)
+> —— 里面有编好的 `FanHud.exe` 与 `FanHudLaunch.exe`，不用装编译器。
+> 下载后请先看 [前提](#前提)，没装 GIGABYTE Control Center 是跑不起来的。
+
 ---
 
 ## 目录
