@@ -1,0 +1,321 @@
+<Window x:Class="FanHud.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FanHud" Width="404" Height="392"
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" Topmost="False"
+        ShowInTaskbar="False" ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BrText" Color="#FFEDF2F7"/>
+        <SolidColorBrush x:Key="BrDim"  Color="#FF71808F"/>
+        <SolidColorBrush x:Key="BrAccent" Color="#FF00E5BE"/>
+        <SolidColorBrush x:Key="BrWarn" Color="#FFFFB020"/>
+        <SolidColorBrush x:Key="BrHot"  Color="#FFFF4B5C"/>
+
+        <Style x:Key="Chip" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource BrDim}"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Margin" Value="0,0,4,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" CornerRadius="7" Background="#0FFFFFFF"
+                                BorderBrush="#14FFFFFF" BorderThickness="1" Padding="8,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#20FFFFFF"/>
+                                <Setter Property="Foreground" Value="#FFCAD5E0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ChipOn" TargetType="Button" BasedOn="{StaticResource Chip}">
+            <Setter Property="Foreground" Value="#FF04231F"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" CornerRadius="7" Padding="8,0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FF00E5BE" Offset="0"/>
+                                    <GradientStop Color="#FF00B8D9" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Swatch" TargetType="Button">
+            <Setter Property="Width" Value="22"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse x:Name="Ring" Stroke="#33FFFFFF" StrokeThickness="1.5" Fill="Transparent"/>
+                            <Ellipse x:Name="Dot" Margin="3" Fill="{TemplateBinding Background}"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Ring" Property="Stroke" Value="#AAFFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="IconBtn" TargetType="Button">
+            <Setter Property="Width" Value="20"/><Setter Property="Height" Value="20"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse x:Name="Bg" Fill="#00FFFFFF"/>
+                            <Path Data="M0,0 L7,7 M7,0 L0,7" Stroke="#FF6E7C8A"
+                                  StrokeThickness="1.3" StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Fill" Value="#2EFF4B5C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SlimSlider" TargetType="Slider">
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid VerticalAlignment="Center">
+                            <Border Height="3" CornerRadius="1.5" Background="#1FFFFFFF"/>
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="3" CornerRadius="1.5">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                            <GradientStop Color="#FF00E5BE" Offset="0"/>
+                                                            <GradientStop Color="#FF00B8D9" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent" Height="3"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="12" Height="12">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Grid>
+                                                    <Ellipse Fill="#FF0B0F14" Stroke="#FF00E5BE" StrokeThickness="2.5"/>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="13">
+        <Grid.Effect>
+            <DropShadowEffect BlurRadius="22" ShadowDepth="3" Direction="270"
+                              Color="#FF000000" Opacity="0.6"/>
+        </Grid.Effect>
+
+        <Border x:Name="Root" CornerRadius="16" BorderThickness="1" BorderBrush="#1FFFFFFF">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#F5151A21" Offset="0"/>
+                    <GradientStop Color="#F50C0F14" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid Margin="15,11,15,13">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" x:Name="DragBar" Background="Transparent" Height="18">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse x:Name="Dot" Width="6" Height="6" Fill="{StaticResource BrAccent}"
+                                 VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="LED" FontFamily="Microsoft YaHei UI" FontSize="10"
+                                   FontWeight="Bold" Foreground="{StaticResource BrAccent}"
+                                   VerticalAlignment="Center"/>
+                        <Border x:Name="BadgeTag" CornerRadius="5" Background="#14FFFFFF"
+                                Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="ModelText" FontFamily="Microsoft YaHei UI" FontSize="8.5"
+                                       Foreground="{StaticResource BrDim}"
+                                       TextTrimming="CharacterEllipsis" MaxWidth="150"/>
+                        </Border>
+                        <CheckBox x:Name="FollowDisplay" Content="关屏灭灯" IsChecked="True"
+                                  FontFamily="Microsoft YaHei UI" FontSize="8.5"
+                                  Foreground="{StaticResource BrDim}" VerticalAlignment="Center"
+                                  Margin="9,0,0,0" Cursor="Hand"
+                                  ToolTip="显示器关闭 / 拔线时自动关掉主板灯，亮屏后恢复当前选择"
+                                  Checked="FollowDisplay_Changed" Unchecked="FollowDisplay_Changed"/>
+                    </StackPanel>
+                    <Button x:Name="CloseBtn" Style="{StaticResource IconBtn}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Click="CloseBtn_Click"/>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="GPU" FontSize="8.5" FontFamily="Microsoft YaHei UI"
+                                   Foreground="{StaticResource BrDim}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="TempVal" Text="--" FontSize="17"
+                                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                                       FontWeight="SemiBold" Foreground="{StaticResource BrText}"/>
+                            <TextBlock Text="°C" FontSize="9" FontFamily="Microsoft YaHei UI"
+                                       Foreground="{StaticResource BrDim}" VerticalAlignment="Bottom"
+                                       Margin="2,0,0,2"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="风扇" FontSize="8.5" FontFamily="Microsoft YaHei UI"
+                                   Foreground="{StaticResource BrDim}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="FanVal" Text="--" FontSize="17"
+                                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                                       FontWeight="SemiBold" Foreground="{StaticResource BrText}"/>
+                            <TextBlock Text="%" FontSize="9" FontFamily="Microsoft YaHei UI"
+                                       Foreground="{StaticResource BrDim}" VerticalAlignment="Bottom"
+                                       Margin="2,0,0,2"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="功耗" FontSize="8.5" FontFamily="Microsoft YaHei UI"
+                                   Foreground="{StaticResource BrDim}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="PowerVal" Text="--" FontSize="17"
+                                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                                       FontWeight="SemiBold" Foreground="{StaticResource BrText}"/>
+                            <TextBlock Text="W" FontSize="9" FontFamily="Microsoft YaHei UI"
+                                       Foreground="{StaticResource BrDim}" VerticalAlignment="Bottom"
+                                       Margin="2,0,0,2"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <Border Grid.Row="2" Height="1" Background="#14FFFFFF" Margin="0,10,0,0"/>
+
+                <StackPanel Grid.Row="3" Margin="0,10,0,0">
+                    <TextBlock Text="效果" FontSize="9.5" FontFamily="Microsoft YaHei UI"
+                               Foreground="{StaticResource BrDim}" Margin="0,0,0,6"/>
+                    <WrapPanel x:Name="EffectPanel" Orientation="Horizontal"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="4" Margin="0,6,0,0">
+                    <TextBlock Text="颜色" FontSize="9.5" FontFamily="Microsoft YaHei UI"
+                               Foreground="{StaticResource BrDim}" Margin="0,0,0,7"/>
+                    <StackPanel Orientation="Horizontal" x:Name="ColorPanel"/>
+
+                    <Grid Margin="0,11,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="亮度" FontSize="9.5" FontFamily="Microsoft YaHei UI"
+                                   Foreground="{StaticResource BrDim}" VerticalAlignment="Center"
+                                   Margin="0,0,8,0" Grid.Column="0"/>
+                        <Slider x:Name="BrightSlider" Style="{StaticResource SlimSlider}" Grid.Column="1" Minimum="0" Maximum="4"
+                                Value="3" VerticalAlignment="Center"
+                                IsSnapToTickEnabled="True" TickFrequency="1"
+                                ValueChanged="BrightSlider_ValueChanged"/>
+                        <TextBlock x:Name="BrightText" Grid.Column="2" Text="3" FontSize="10"
+                                   FontFamily="Segoe UI" Foreground="{StaticResource BrText}"
+                                   VerticalAlignment="Center" Width="16" TextAlignment="Right"
+                                   Margin="8,0,0,0"/>
+                    </Grid>
+
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="速度" FontSize="9.5" FontFamily="Microsoft YaHei UI"
+                                   Foreground="{StaticResource BrDim}" VerticalAlignment="Center"
+                                   Margin="0,0,8,0" Grid.Column="0"/>
+                        <Slider x:Name="SpeedSlider" Style="{StaticResource SlimSlider}" Grid.Column="1" Minimum="0" Maximum="4"
+                                Value="3" VerticalAlignment="Center"
+                                IsSnapToTickEnabled="True" TickFrequency="1"
+                                ValueChanged="SpeedSlider_ValueChanged"/>
+                        <TextBlock x:Name="SpeedText" Grid.Column="2" Text="3" FontSize="10"
+                                   FontFamily="Segoe UI" Foreground="{StaticResource BrText}"
+                                   VerticalAlignment="Center" Width="16" TextAlignment="Right"
+                                   Margin="8,0,0,0"/>
+                    </Grid>
+                </StackPanel>
+
+                <Border x:Name="Toast" Grid.RowSpan="5" CornerRadius="10"
+                        Background="#F00A0D12" BorderBrush="#22FFFFFF" BorderThickness="1"
+                        Opacity="0" IsHitTestVisible="False"
+                        VerticalAlignment="Center" HorizontalAlignment="Center"
+                        Padding="14,8" MaxWidth="300">
+                    <TextBlock x:Name="ToastText" FontSize="10.5" FontFamily="Microsoft YaHei UI"
+                               Foreground="{StaticResource BrText}" TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

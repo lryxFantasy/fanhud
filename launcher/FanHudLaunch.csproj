@@ -1,0 +1,33 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{7F3A1C2E-9B44-4E6A-8C11-2D5E7A0B9C31}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>FanHudLaunch</RootNamespace>
+    <AssemblyName>FanHudLaunch</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>$(MSBuildProjectDirectory)\..\out\</OutputPath>
+    <IntermediateOutputPath>$(MSBuildProjectDirectory)\obj2\</IntermediateOutputPath>
+    <CscToolPath Condition="'$(FANHUD_CSC_DIR)' != ''">$(FANHUD_CSC_DIR)</CscToolPath>
+    <CscToolExe Condition="'$(FANHUD_CSC_DIR)' != ''">csc.exe</CscToolExe>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\FanHud.ico</ApplicationIcon>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Launcher.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

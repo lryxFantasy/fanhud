@@ -1,0 +1,31 @@
+# Build output
+out/
+obj2/
+obj/
+bin/
+*.exe
+*.pdb
+*.suo
+*.user
+
+# Runtime logs written next to the exe
+*.log
+
+# Local scratch / probe artifacts
+run/
+shots/
+t2/
+_bak_displaysync/
+*.bak
+*.bak_*
+*.old.*
+*.keep
+
+# Visual Studio
+.vs/
+*.sln.docstates
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store
